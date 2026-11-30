@@ -7,19 +7,60 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		9B203CDD30BD494E00A4A6AB /* TDLiveness in Frameworks */ = {isa = PBXBuildFile; productRef = 9B203CDC30BD494E00A4A6AB /* TDLiveness */; };
+		9B75F94830BAF614006CB275 /* TDBehavior.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9B75F93F30BAF5F9006CB275 /* TDBehavior.framework */; };
 		9B9F916530B6B80A00F83F95 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B9F916430B6B80A00F83F95 /* AppDelegate.m */; };
 		9B9F916830B6B80A00F83F95 /* SceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B9F916730B6B80A00F83F95 /* SceneDelegate.m */; };
 		9B9F916B30B6B80A00F83F95 /* DemoSupport.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B9F916A30B6B80A00F83F95 /* DemoSupport.m */; };
 		9B9F917030B6B80D00F83F95 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9B9F916F30B6B80D00F83F95 /* Assets.xcassets */; };
 		9B9F917630B6B80D00F83F95 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 9B9F917530B6B80D00F83F95 /* main.m */; };
-		9B9F919330B6E8EC00F83F95 /* TDBehavior in Frameworks */ = {isa = PBXBuildFile; productRef = 9B9F919230B6E8EC00F83F95 /* TDBehavior */; };
 		BB00000130B8000000000001 /* LoginViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = BB00001130B8000000000001 /* LoginViewController.m */; };
 		BB00000230B8000000000001 /* RegisterViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = BB00001330B8000000000001 /* RegisterViewController.m */; };
 		BB00000330B8000000000001 /* TicketRushViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = BB00001530B8000000000001 /* TicketRushViewController.m */; };
 		BB00000530B8000000000001 /* TrustDecisionPro in Frameworks */ = {isa = PBXBuildFile; productRef = BB00010230B8000000000001 /* TrustDecisionPro */; };
+		DD00000130C1000000000001 /* TDFaceReadyViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = DD00001130C1000000000001 /* TDFaceReadyViewController.m */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		9B75F93E30BAF5F9006CB275 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9B75F93730BAF5F8006CB275 /* TDBehavior.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 9BC90FAD2E697D9900BFA3A4;
+			remoteInfo = TDBehavior;
+		};
+		9B75F94030BAF5F9006CB275 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9B75F93730BAF5F8006CB275 /* TDBehavior.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 9BC90FBB2E697DBE00BFA3A4;
+			remoteInfo = TDBehaviorDemo;
+		};
+		9B75F94230BAF5F9006CB275 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9B75F93730BAF5F8006CB275 /* TDBehavior.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 9B5D97092FC3E70300BE9C0B;
+			remoteInfo = TDBehaviorDemoTests;
+		};
+		9B75F94430BAF5F9006CB275 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9B75F93730BAF5F8006CB275 /* TDBehavior.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = 9B0370082EC5DA0300D55C47;
+			remoteInfo = TDBehaviorDemoUITests;
+		};
+		9B75F94630BAF605006CB275 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9B75F93730BAF5F8006CB275 /* TDBehavior.xcodeproj */;
+			proxyType = 1;
+			remoteGlobalIDString = 9BC90FAC2E697D9900BFA3A4;
+			remoteInfo = TDBehavior;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		9B75F93730BAF5F8006CB275 /* TDBehavior.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = TDBehavior.xcodeproj; path = ../TDBehavior.xcodeproj; sourceTree = "<group>"; };
 		9B9F916030B6B80A00F83F95 /* TDBehaviorTestDemo-iOS.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "TDBehaviorTestDemo-iOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		9B9F916330B6B80A00F83F95 /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
 		9B9F916430B6B80A00F83F95 /* AppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
@@ -37,6 +78,8 @@
 		BB00001330B8000000000001 /* RegisterViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = RegisterViewController.m; sourceTree = "<group>"; };
 		BB00001430B8000000000001 /* TicketRushViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TicketRushViewController.h; sourceTree = "<group>"; };
 		BB00001530B8000000000001 /* TicketRushViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TicketRushViewController.m; sourceTree = "<group>"; };
+		DD00001030C1000000000001 /* TDFaceReadyViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TDFaceReadyViewController.h; sourceTree = "<group>"; };
+		DD00001130C1000000000001 /* TDFaceReadyViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TDFaceReadyViewController.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -44,7 +87,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				9B9F919330B6E8EC00F83F95 /* TDBehavior in Frameworks */,
+				9B203CDD30BD494E00A4A6AB /* TDLiveness in Frameworks */,
+				9B75F94830BAF614006CB275 /* TDBehavior.framework in Frameworks */,
 				BB00000530B8000000000001 /* TrustDecisionPro in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -52,9 +96,21 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		9B75F93830BAF5F8006CB275 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				9B75F93F30BAF5F9006CB275 /* TDBehavior.framework */,
+				9B75F94130BAF5F9006CB275 /* TDBehaviorDemo.app */,
+				9B75F94330BAF5F9006CB275 /* TDBehaviorDemoTests.xctest */,
+				9B75F94530BAF5F9006CB275 /* TDBehaviorDemoUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
 		9B9F915730B6B80A00F83F95 = {
 			isa = PBXGroup;
 			children = (
+				9B75F93730BAF5F8006CB275 /* TDBehavior.xcodeproj */,
 				9B9F916230B6B80A00F83F95 /* TDBehaviorTestDemo-iOS */,
 				9B9F916130B6B80A00F83F95 /* Products */,
 				9B9F918D30B6E43C00F83F95 /* Frameworks */,
@@ -85,6 +141,8 @@
 				BB00001330B8000000000001 /* RegisterViewController.m */,
 				BB00001430B8000000000001 /* TicketRushViewController.h */,
 				BB00001530B8000000000001 /* TicketRushViewController.m */,
+				DD00001030C1000000000001 /* TDFaceReadyViewController.h */,
+				DD00001130C1000000000001 /* TDFaceReadyViewController.m */,
 				9B9F916F30B6B80D00F83F95 /* Assets.xcassets */,
 				9B9F917430B6B80D00F83F95 /* Info.plist */,
 				9B9F917530B6B80D00F83F95 /* main.m */,
@@ -113,11 +171,12 @@
 			buildRules = (
 			);
 			dependencies = (
+				9B75F94730BAF605006CB275 /* PBXTargetDependency */,
 			);
 			name = "TDBehaviorTestDemo-iOS";
 			packageProductDependencies = (
 				BB00010230B8000000000001 /* TrustDecisionPro */,
-				9B9F919230B6E8EC00F83F95 /* TDBehavior */,
+				9B203CDC30BD494E00A4A6AB /* TDLiveness */,
 			);
 			productName = "TDBehaviorTestDemo-iOS";
 			productReference = 9B9F916030B6B80A00F83F95 /* TDBehaviorTestDemo-iOS.app */;
@@ -148,16 +207,53 @@
 			mainGroup = 9B9F915730B6B80A00F83F95;
 			packageReferences = (
 				BB00020230B8000000000001 /* XCRemoteSwiftPackageReference "trustdevice-pro-ios" */,
-				9B9F919130B6E8EC00F83F95 /* XCRemoteSwiftPackageReference "TDBehavior_spm" */,
+				9B203CDB30BD494E00A4A6AB /* XCRemoteSwiftPackageReference "TDLiveness_spm" */,
 			);
 			productRefGroup = 9B9F916130B6B80A00F83F95 /* Products */;
 			projectDirPath = "";
+			projectReferences = (
+				{
+					ProductGroup = 9B75F93830BAF5F8006CB275 /* Products */;
+					ProjectRef = 9B75F93730BAF5F8006CB275 /* TDBehavior.xcodeproj */;
+				},
+			);
 			projectRoot = "";
 			targets = (
 				9B9F915F30B6B80A00F83F95 /* TDBehaviorTestDemo-iOS */,
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXReferenceProxy section */
+		9B75F93F30BAF5F9006CB275 /* TDBehavior.framework */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.framework;
+			path = TDBehavior.framework;
+			remoteRef = 9B75F93E30BAF5F9006CB275 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9B75F94130BAF5F9006CB275 /* TDBehaviorDemo.app */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.application;
+			path = TDBehaviorDemo.app;
+			remoteRef = 9B75F94030BAF5F9006CB275 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9B75F94330BAF5F9006CB275 /* TDBehaviorDemoTests.xctest */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.cfbundle;
+			path = TDBehaviorDemoTests.xctest;
+			remoteRef = 9B75F94230BAF5F9006CB275 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		9B75F94530BAF5F9006CB275 /* TDBehaviorDemoUITests.xctest */ = {
+			isa = PBXReferenceProxy;
+			fileType = wrapper.cfbundle;
+			path = TDBehaviorDemoUITests.xctest;
+			remoteRef = 9B75F94430BAF5F9006CB275 /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+/* End PBXReferenceProxy section */
 
 /* Begin PBXResourcesBuildPhase section */
 		9B9F915E30B6B80A00F83F95 /* Resources */ = {
@@ -179,6 +275,7 @@
 				BB00000130B8000000000001 /* LoginViewController.m in Sources */,
 				BB00000230B8000000000001 /* RegisterViewController.m in Sources */,
 				BB00000330B8000000000001 /* TicketRushViewController.m in Sources */,
+				DD00000130C1000000000001 /* TDFaceReadyViewController.m in Sources */,
 				9B9F916530B6B80A00F83F95 /* AppDelegate.m in Sources */,
 				9B9F917630B6B80D00F83F95 /* main.m in Sources */,
 				9B9F916830B6B80A00F83F95 /* SceneDelegate.m in Sources */,
@@ -186,6 +283,14 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		9B75F94730BAF605006CB275 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = TDBehavior;
+			targetProxy = 9B75F94630BAF605006CB275 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		9B9F917730B6B80D00F83F95 /* Debug */ = {
@@ -398,12 +503,12 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		9B9F919130B6E8EC00F83F95 /* XCRemoteSwiftPackageReference "TDBehavior_spm" */ = {
+		9B203CDB30BD494E00A4A6AB /* XCRemoteSwiftPackageReference "TDLiveness_spm" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/trustdecision/TDBehavior_spm.git";
+			repositoryURL = "https://github.com/trustdecision/TDLiveness_spm";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 1.6.0;
+				minimumVersion = 3.3.5;
 			};
 		};
 		BB00020230B8000000000001 /* XCRemoteSwiftPackageReference "trustdevice-pro-ios" */ = {
@@ -417,10 +522,10 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		9B9F919230B6E8EC00F83F95 /* TDBehavior */ = {
+		9B203CDC30BD494E00A4A6AB /* TDLiveness */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 9B9F919130B6E8EC00F83F95 /* XCRemoteSwiftPackageReference "TDBehavior_spm" */;
-			productName = TDBehavior;
+			package = 9B203CDB30BD494E00A4A6AB /* XCRemoteSwiftPackageReference "TDLiveness_spm" */;
+			productName = TDLiveness;
 		};
 		BB00010230B8000000000001 /* TrustDecisionPro */ = {
 			isa = XCSwiftPackageProductDependency;

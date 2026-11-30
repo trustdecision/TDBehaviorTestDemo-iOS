@@ -135,6 +135,7 @@ void TDShowMessage(UIViewController *controller, NSString *message) {
         @"behaviorUploadUrl": BEHAVIOR_UPLOAD_URL,
         @"behaviorHttpTimeOut": @(BEHAVIOR_HTTP_TIMEOUT_SECONDS),
         @"behaviorCollectTimeOut": @(BEHAVIOR_COLLECT_TIMEOUT_SECONDS),
+        @"showReadyPage": @NO,
         @"behaviorKeepNaviInfo": @(BEHAVIOR_KEEP_NAVI_INFO) };
 }
 
@@ -285,6 +286,10 @@ void TDShowMessage(UIViewController *controller, NSString *message) {
     text.editable = NO;
     text.selectable = YES;
     text.font = [UIFont monospacedSystemFontOfSize:12 weight:UIFontWeightRegular];
+    // UITextView 的默认文字颜色会跟随系统深色/浅色外观变化，但这里使用的是
+    // 固定浅色背景。深色模式下如果不显式指定，会出现“白字叠浅色背景”，
+    // View Hierarchy 中能看到文字，真机上却看起来像白屏。
+    text.textColor = TDText();
     text.backgroundColor = TDColor(0xF8FAFC);
     text.layer.cornerRadius = 10;
     UIButton *done = TDButton(@"Done", TDBlue(), UIColor.whiteColor);
