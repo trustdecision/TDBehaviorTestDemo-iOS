@@ -21,5 +21,9 @@ void TDShowMessage(UIViewController *controller, NSString *message);
 
 @interface TDBaseViewController : UIViewController
 - (void)presentPrivacyWithCompletion:(void (^)(void))completion;
+- (void)presentResultWithTitle:(NSString *)title
+                       content:(NSString *)content
+                   actionTitle:(NSString *)actionTitle
+                    completion:(void (^ _Nullable)(void))completion;
 - (void)submitRiskWithTitle:(NSString *)title;
 @end

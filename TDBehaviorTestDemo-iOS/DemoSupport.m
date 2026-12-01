@@ -271,6 +271,8 @@ void TDShowMessage(UIViewController *controller, NSString *message) {
 @interface TDResultViewController : UIViewController
 @property (nonatomic, copy) NSString *resultTitle;
 @property (nonatomic, copy) NSString *content;
+@property (nonatomic, copy) NSString *actionTitle;
+@property (nonatomic, copy) void (^completionHandler)(void);
 @end
 
 
@@ -292,7 +294,7 @@ void TDShowMessage(UIViewController *controller, NSString *message) {
     text.textColor = TDText();
     text.backgroundColor = TDColor(0xF8FAFC);
     text.layer.cornerRadius = 10;
-    UIButton *done = TDButton(@"Done", TDBlue(), UIColor.whiteColor);
+    UIButton *done = TDButton(self.actionTitle ?: @"Done", TDBlue(), UIColor.whiteColor);
     [done addTarget:self action:@selector(doneTapped) forControlEvents:UIControlEventTouchUpInside];
     [self.view addSubview:card]; [card addSubview:title]; [card addSubview:text]; [card addSubview:done];
     [NSLayoutConstraint activateConstraints:@[
@@ -312,7 +314,10 @@ void TDShowMessage(UIViewController *controller, NSString *message) {
         [done.bottomAnchor constraintEqualToAnchor:card.bottomAnchor constant:-20]
     ]];
 }
-- (void)doneTapped { [self dismissViewControllerAnimated:YES completion:nil]; }
+- (void)doneTapped {
+    void (^completion)(void) = self.completionHandler;
+    [self dismissViewControllerAnimated:YES completion:completion];
+}
 @end
 
 @interface TDPrivacyViewController : UIViewController <WKNavigationDelegate, UIScrollViewDelegate>
@@ -411,6 +416,18 @@ void TDShowMessage(UIViewController *controller, NSString *message) {
     vc.agreementHandler = completion; vc.modalPresentationStyle = UIModalPresentationFullScreen;
     [self presentViewController:vc animated:YES completion:nil];
 }
+- (void)presentResultWithTitle:(NSString *)title
+                       content:(NSString *)content
+                   actionTitle:(NSString *)actionTitle
+                    completion:(void (^)(void))completion {
+    TDResultViewController *vc = [[TDResultViewController alloc] init];
+    vc.resultTitle = title;
+    vc.content = content;
+    vc.actionTitle = actionTitle;
+    vc.completionHandler = completion;
+    vc.modalPresentationStyle = UIModalPresentationOverFullScreen;
+    [self presentViewController:vc animated:YES completion:nil];
+}
 - (void)submitRiskWithTitle:(NSString *)title {
     UIAlertController *progress = [UIAlertController alertControllerWithTitle:@"Checking risk…"
         message:@"Collecting behavior and querying risk." preferredStyle:UIAlertControllerStyleAlert];
@@ -419,11 +436,8 @@ void TDShowMessage(UIViewController *controller, NSString *message) {
     [TDDemoSDKClient collectAndQuery:^(NSString *result, NSError *error) {
         __strong typeof(weakSelf) self = weakSelf; if (!self) return;
         [progress dismissViewControllerAnimated:YES completion:^{
-            TDResultViewController *vc = [[TDResultViewController alloc] init];
-            vc.resultTitle = error ? @"Unable to complete risk check" : title;
-            vc.content = error.localizedDescription ?: result;
-            vc.modalPresentationStyle = UIModalPresentationOverFullScreen;
-            [self presentViewController:vc animated:YES completion:nil];
+            [self presentResultWithTitle:error ? @"Unable to complete risk check" : title
+                content:error.localizedDescription ?: result actionTitle:@"Done" completion:nil];
         }];
     }];
 }

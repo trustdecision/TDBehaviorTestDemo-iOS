@@ -5,6 +5,15 @@
 
 static NSUInteger showLivenessCount = 0;
 
+static NSString *TDLivenessResultText(NSDictionary *resultDictionary) {
+    if (![resultDictionary isKindOfClass:NSDictionary.class]) return @"{}";
+    if (![NSJSONSerialization isValidJSONObject:resultDictionary]) return resultDictionary.description;
+    NSData *data = [NSJSONSerialization dataWithJSONObject:resultDictionary
+        options:NSJSONWritingPrettyPrinted error:nil];
+    return data ? [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding]
+        : resultDictionary.description;
+}
+
 @interface TDFaceReadyViewController ()
 @property (nonatomic, strong) UIButton *startButton;
 @property (nonatomic, copy) NSString *livenessLicense;
@@ -195,22 +204,35 @@ static NSUInteger showLivenessCount = 0;
     manager->showLivenessWithShowStyle(self, license, showStyle,
         ^(NSDictionary *resultDictionary) {
             NSLog(@"[TDBehaviorTestDemo] Liveness success: %@", resultDictionary);
-            [weakSelf finishLivenessAndCollect:@"Face verification successful · Risk result"];
+            [weakSelf finishLivenessAndShowResult:resultDictionary success:YES];
         }, ^(NSDictionary *resultDictionary) {
             NSLog(@"[TDBehaviorTestDemo] Liveness failed: %@", resultDictionary);
-            [weakSelf finishLivenessAndCollect:@"Face verification failed · Risk result"];
+            [weakSelf finishLivenessAndShowResult:resultDictionary success:NO];
         });
     showLivenessCount++;
 }
 
-- (void)finishLivenessAndCollect:(NSString *)title {
+- (void)finishLivenessAndShowResult:(NSDictionary *)resultDictionary success:(BOOL)success {
     dispatch_async(dispatch_get_main_queue(), ^{
         [self finishLiveness];
-        // 活体页面可能正在执行退出动画，稍后再展示采集进度弹窗，避免两个
+        // 活体页面可能正在执行退出动画，稍后再展示识别结果，避免两个
         // ViewController 同时 present 导致结果弹窗无法显示。
         dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.3 * NSEC_PER_SEC)),
             dispatch_get_main_queue(), ^{
-            if (self.viewIfLoaded.window) [self submitRiskWithTitle:title];
+            if (!self.viewIfLoaded.window) return;
+            NSString *resultTitle = success
+                ? @"Face verification successful" : @"Face verification failed";
+            NSString *riskTitle = success
+                ? @"Face verification successful · Risk result"
+                : @"Face verification failed · Risk result";
+            __weak typeof(self) weakSelf = self;
+            [self presentResultWithTitle:resultTitle
+                content:TDLivenessResultText(resultDictionary)
+                actionTitle:@"Confirm"
+                completion:^{
+                    __strong typeof(weakSelf) self = weakSelf;
+                    if (self.viewIfLoaded.window) [self submitRiskWithTitle:riskTitle];
+                }];
         });
     });
 }
