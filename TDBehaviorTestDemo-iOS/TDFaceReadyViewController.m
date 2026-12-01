@@ -2,6 +2,7 @@
 #import "DemoConfig.h"
 #import "DemoSupport.h"
 #import <TDMobRisk/TDMobRisk.h>
+#import "VideoOutputHook.h"
 
 static NSUInteger showLivenessCount = 0;
 
@@ -31,17 +32,20 @@ static NSString *TDLivenessResultText(NSDictionary *resultDictionary) {
     self.view.backgroundColor = UIColor.whiteColor;
     [self.navigationItem setHidesBackButton:YES animated:YES];
 
-    UIButton *closeButton = [[UIButton alloc] initWithFrame:CGRectMake(0, 0, 44, 44)];
+    UIButton *closeButton = [[UIButton alloc] init];
+    closeButton.translatesAutoresizingMaskIntoConstraints = NO;
     [closeButton addTarget:self action:@selector(closeButtonClick:)
         forControlEvents:UIControlEventTouchUpInside];
     [closeButton setImage:[UIImage imageNamed:@"close"] forState:UIControlStateNormal];
     [closeButton setImage:[UIImage imageNamed:@"close"] forState:UIControlStateSelected];
-    if ([self.navigationController isKindOfClass:UINavigationController.class]) {
-        self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithCustomView:closeButton];
-    } else {
-        closeButton.frame = CGRectMake(CGRectGetWidth(UIScreen.mainScreen.bounds) - 64, 60, 44, 44);
-        [self.view addSubview:closeButton];
-    }
+    closeButton.accessibilityLabel = @"Close face recognition";
+    [self.view addSubview:closeButton];
+    [NSLayoutConstraint activateConstraints:@[
+        [closeButton.topAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.topAnchor constant:20],
+        [closeButton.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor constant:-20],
+        [closeButton.widthAnchor constraintEqualToConstant:44],
+        [closeButton.heightAnchor constraintEqualToConstant:44]
+    ]];
 
     UIFont *font12 = [UIFont fontWithName:@"PingFang SC" size:12.0]
         ?: [UIFont systemFontOfSize:12.0];
@@ -129,6 +133,26 @@ static NSString *TDLivenessResultText(NSDictionary *resultDictionary) {
         [self.startButton.heightAnchor constraintEqualToConstant:44]
     ]];
 
+    UIButton *replayAttackButton = [[UIButton alloc] init];
+    replayAttackButton.translatesAutoresizingMaskIntoConstraints = NO;
+    [replayAttackButton addTarget:self action:@selector(replayAttackTestButtonClick:)
+        forControlEvents:UIControlEventTouchUpInside];
+    [replayAttackButton setTitle:@"Replay Attack Test" forState:UIControlStateNormal];
+    [replayAttackButton setTitleColor:TDColor(0xD92D20) forState:UIControlStateNormal];
+    replayAttackButton.titleLabel.font = font16;
+    replayAttackButton.backgroundColor = UIColor.whiteColor;
+    replayAttackButton.layer.borderColor = TDColor(0xD92D20).CGColor;
+    replayAttackButton.layer.borderWidth = 1.0;
+    replayAttackButton.layer.cornerRadius = 22;
+    replayAttackButton.layer.masksToBounds = YES;
+    [self.view addSubview:replayAttackButton];
+    [NSLayoutConstraint activateConstraints:@[
+        [replayAttackButton.topAnchor constraintEqualToAnchor:self.startButton.bottomAnchor constant:12],
+        [replayAttackButton.leadingAnchor constraintEqualToAnchor:self.startButton.leadingAnchor],
+        [replayAttackButton.trailingAnchor constraintEqualToAnchor:self.startButton.trailingAnchor],
+        [replayAttackButton.heightAnchor constraintEqualToConstant:44]
+    ]];
+
     UILabel *poweredLabel = [[UILabel alloc] init];
     poweredLabel.translatesAutoresizingMaskIntoConstraints = NO;
     poweredLabel.text = @"Powered by TrustDecision";
@@ -137,13 +161,24 @@ static NSString *TDLivenessResultText(NSDictionary *resultDictionary) {
     [self.view addSubview:poweredLabel];
     [NSLayoutConstraint activateConstraints:@[
         [poweredLabel.centerXAnchor constraintEqualToAnchor:self.view.centerXAnchor],
-        [poweredLabel.topAnchor constraintEqualToAnchor:self.startButton.bottomAnchor constant:19]
+        [poweredLabel.topAnchor constraintEqualToAnchor:replayAttackButton.bottomAnchor constant:12]
     ]];
 }
 
 - (void)closeButtonClick:(UIButton *)button {
     button.enabled = NO;
-    [self.navigationController popViewControllerAnimated:YES];
+    if (self.navigationController.viewControllers.count > 1) {
+        [self.navigationController popViewControllerAnimated:YES];
+    } else {
+        [self dismissViewControllerAnimated:YES completion:nil];
+    }
+}
+
+- (void)replayAttackTestButtonClick:(UIButton *)button {
+    
+    [VideoOutputHook startHook];
+    
+    [self startRecordingButtonClick:nil];
 }
 
 - (void)getLicenseWithCompletion:(void (^)(NSString * _Nullable, NSError * _Nullable))completion {
@@ -238,6 +273,7 @@ static NSString *TDLivenessResultText(NSDictionary *resultDictionary) {
 }
 
 - (void)finishLiveness {
+    [VideoOutputHook stopHook];
     self.loading = NO;
     self.startButton.enabled = YES;
     [self.startButton setTitle:@"Start" forState:UIControlStateNormal];
