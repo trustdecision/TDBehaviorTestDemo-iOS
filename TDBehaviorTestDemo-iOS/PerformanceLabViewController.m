@@ -1,5 +1,11 @@
 #import "PerformanceLabViewController.h"
+#ifndef TD_BEHAVIOR_BENCHMARK_BASELINE
+#define TD_BEHAVIOR_BENCHMARK_BASELINE 0
+#endif
+
+#if !TD_BEHAVIOR_BENCHMARK_BASELINE
 #import <TDBehavior/TDBehavior.h>
+#endif
 #import <QuartzCore/QuartzCore.h>
 #import <mach/mach.h>
 #import <sys/sysctl.h>
@@ -69,19 +75,26 @@ static NSInteger TDPerformanceCountAbove(NSArray<NSNumber *> *values, double thr
 @property (nonatomic, strong) CADisplayLink *displayLink;
 @property (nonatomic, strong) NSMutableArray<NSNumber *> *frameIntervals;
 @property (nonatomic, assign) CFTimeInterval lastTimestamp;
+@property (nonatomic, assign) CFTimeInterval lastMemoryTimestamp;
+@property (nonatomic, strong) NSMutableArray<NSNumber *> *memorySamples;
 @end
 
 @implementation TDPerformanceRecorder
 
 - (instancetype)init {
     self = [super init];
-    if (self) _frameIntervals = [NSMutableArray array];
+    if (self) {
+        _frameIntervals = [NSMutableArray array];
+        _memorySamples = [NSMutableArray array];
+    }
     return self;
 }
 
 - (void)startFrames {
     if (self.displayLink) return;
     self.lastTimestamp = 0;
+    self.lastMemoryTimestamp = 0;
+    [self.memorySamples addObject:@(TDPerformanceMemoryKilobytes())];
     self.displayLink = [CADisplayLink displayLinkWithTarget:self selector:@selector(frame:)];
     [self.displayLink addToRunLoop:NSRunLoop.mainRunLoop forMode:NSRunLoopCommonModes];
 }
@@ -94,6 +107,10 @@ static NSInteger TDPerformanceCountAbove(NSArray<NSNumber *> *values, double thr
 - (void)frame:(CADisplayLink *)displayLink {
     if (self.lastTimestamp > 0) {
         [self.frameIntervals addObject:@((displayLink.timestamp - self.lastTimestamp) * 1000.0)];
+    }
+    if (self.lastMemoryTimestamp == 0 || displayLink.timestamp - self.lastMemoryTimestamp >= 1.0) {
+        [self.memorySamples addObject:@(TDPerformanceMemoryKilobytes())];
+        self.lastMemoryTimestamp = displayLink.timestamp;
     }
     self.lastTimestamp = displayLink.timestamp;
 }
@@ -138,7 +155,18 @@ static NSInteger TDPerformanceCountAbove(NSArray<NSNumber *> *values, double thr
 
 - (NSDictionary *)overall {
     NSMutableDictionary *result = [[self frameMetrics:self.frameIntervals] mutableCopy];
+    uint64_t memoryTotal = 0;
+    uint64_t memoryPeak = 0;
+    for (NSNumber *sample in self.memorySamples) {
+        uint64_t value = sample.unsignedLongLongValue;
+        memoryTotal += value;
+        memoryPeak = MAX(memoryPeak, value);
+    }
     result[@"memory_kb"] = @(TDPerformanceMemoryKilobytes());
+    result[@"memory_average_kb"] = @(self.memorySamples.count > 0
+        ? memoryTotal / self.memorySamples.count : 0);
+    result[@"memory_peak_kb"] = @(memoryPeak);
+    result[@"memory_sample_count"] = @(self.memorySamples.count);
     return result;
 }
 
@@ -228,7 +256,9 @@ static NSInteger TDPerformanceCountAbove(NSArray<NSNumber *> *values, double thr
 
 - (void)viewDidLoad {
     [super viewDidLoad];
+#if !TD_BEHAVIOR_BENCHMARK_BASELINE
     [TDDemoSDKClient initializeAndStart];
+#endif
     self.view.backgroundColor = TDBackground();
     self.testOrientationMask = UIInterfaceOrientationMaskAllButUpsideDown;
     [self buildUI];
@@ -662,12 +692,17 @@ static NSInteger TDPerformanceCountAbove(NSArray<NSNumber *> *values, double thr
     [self updateStatus:@"11/11 · Metric processing and encryption"];
     TDPerformanceSnapshot *snapshot = [self.recorder begin:@"collect_sync"];
     uint64_t start = TDPerformanceWallMilliseconds();
+#if TD_BEHAVIOR_BENCHMARK_BASELINE
+    NSInteger collectCode = 0;
+#else
     TDBehaviorResultStruct result = [TDBehavior collect];
+    NSInteger collectCode = result.code;
+#endif
     self.collectCallMilliseconds = TDPerformanceWallMilliseconds() - start;
     [self after:0.6 block:^{
         NSMutableDictionary *scenario = [[self.recorder end:snapshot] mutableCopy];
         scenario[@"call_ms"] = @(self.collectCallMilliseconds);
-        scenario[@"code"] = @(result.code);
+        scenario[@"code"] = @(collectCode);
         [self.scenarios addObject:scenario];
         [self markComplete];
         [self finishSuite];
@@ -693,9 +728,13 @@ static NSInteger TDPerformanceCountAbove(NSArray<NSNumber *> *values, double thr
     uint64_t memoryEnd = TDPerformanceMemoryKilobytes();
     NSDictionary *overall = [self.recorder overall];
     UIDevice *device = UIDevice.currentDevice;
+    NSString *sdkVersion = @"not integrated";
+#if !TD_BEHAVIOR_BENCHMARK_BASELINE
+    sdkVersion = [TDBehavior sdkVersion] ?: @"unknown";
+#endif
     NSMutableDictionary *result = [@{
-        @"sdk_enabled": @YES,
-        @"sdk_version": [TDBehavior sdkVersion] ?: @"unknown",
+        @"sdk_enabled": @(!TD_BEHAVIOR_BENCHMARK_BASELINE),
+        @"sdk_version": sdkVersion,
         @"suite_wall_ms": @(TDPerformanceWallMilliseconds() - self.suiteWallStart),
         @"suite_cpu_ms": @(TDPerformanceCPUMilliseconds() - self.suiteCPUStart),
         @"memory_start_kb": @(self.suiteMemoryStart),
@@ -711,6 +750,9 @@ static NSInteger TDPerformanceCountAbove(NSArray<NSNumber *> *values, double thr
         inDomains:NSUserDomainMask].firstObject;
     [NSFileManager.defaultManager createDirectoryAtURL:directory withIntermediateDirectories:YES attributes:nil error:nil];
     [json writeToURL:[directory URLByAppendingPathComponent:@"performance_result.json"] atomically:YES];
+    NSData *compactJSON = [NSJSONSerialization dataWithJSONObject:result options:0 error:nil];
+    NSString *compactText = [[NSString alloc] initWithData:compactJSON encoding:NSUTF8StringEncoding];
+    NSLog(@"TD_PERFORMANCE_RESULT:%@", compactText ?: @"{}");
     self.latestResult = result;
     self.cpuValue.text = [NSString stringWithFormat:@"%@ ms", result[@"suite_cpu_ms"]];
     self.memoryValue.text = [NSString stringWithFormat:@"%+.2f MB",
@@ -724,6 +766,10 @@ static NSInteger TDPerformanceCountAbove(NSArray<NSNumber *> *values, double thr
     [self.runButton setTitle:@"Run Again" forState:UIControlStateNormal];
     self.backButton.enabled = YES;
     self.running = NO;
+    if ([NSProcessInfo.processInfo.environment[@"TD_AUTORUN_PERFORMANCE_EXIT"] isEqualToString:@"1"]) {
+        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.5 * NSEC_PER_SEC)),
+            dispatch_get_main_queue(), ^{ exit(0); });
+    }
 }
 
 - (void)showDetails {
