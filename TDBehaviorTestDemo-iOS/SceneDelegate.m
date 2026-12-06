@@ -7,6 +7,7 @@
 
 #import "SceneDelegate.h"
 #import "LoginViewController.h"
+#import "PerformanceLabViewController.h"
 
 @interface SceneDelegate ()
 
@@ -27,6 +28,16 @@
     self.window = [[UIWindow alloc] initWithWindowScene:(UIWindowScene *)scene];
     self.window.rootViewController = navigationController;
     [self.window makeKeyAndVisible];
+
+    NSArray<NSString *> *arguments = NSProcessInfo.processInfo.arguments;
+    NSString *autorunEnvironment = NSProcessInfo.processInfo.environment[@"TD_AUTORUN_PERFORMANCE"];
+    if ([arguments containsObject:@"--autorunPerformance"] ||
+        [arguments containsObject:@"-autorunPerformance"] ||
+        [autorunEnvironment isEqualToString:@"1"]) {
+        PerformanceLabViewController *performance = [[PerformanceLabViewController alloc] init];
+        performance.autorun = YES;
+        [navigationController pushViewController:performance animated:NO];
+    }
 }
 
 

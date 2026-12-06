@@ -21,6 +21,7 @@
 		BB00000330B8000000000001 /* TicketRushViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = BB00001530B8000000000001 /* TicketRushViewController.m */; };
 		BB00000530B8000000000001 /* TrustDecisionPro in Frameworks */ = {isa = PBXBuildFile; productRef = BB00010230B8000000000001 /* TrustDecisionPro */; };
 		DD00000130C1000000000001 /* TDFaceReadyViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = DD00001130C1000000000001 /* TDFaceReadyViewController.m */; };
+		EE00000130C7000000000001 /* PerformanceLabViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = EE00001130C7000000000001 /* PerformanceLabViewController.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -85,6 +86,8 @@
 		BB00001530B8000000000001 /* TicketRushViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TicketRushViewController.m; sourceTree = "<group>"; };
 		DD00001030C1000000000001 /* TDFaceReadyViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TDFaceReadyViewController.h; sourceTree = "<group>"; };
 		DD00001130C1000000000001 /* TDFaceReadyViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TDFaceReadyViewController.m; sourceTree = "<group>"; };
+		EE00001030C7000000000001 /* PerformanceLabViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PerformanceLabViewController.h; sourceTree = "<group>"; };
+		EE00001130C7000000000001 /* PerformanceLabViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PerformanceLabViewController.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -148,6 +151,8 @@
 				BB00001530B8000000000001 /* TicketRushViewController.m */,
 				DD00001030C1000000000001 /* TDFaceReadyViewController.h */,
 				DD00001130C1000000000001 /* TDFaceReadyViewController.m */,
+				EE00001030C7000000000001 /* PerformanceLabViewController.h */,
+				EE00001130C7000000000001 /* PerformanceLabViewController.m */,
 				9B16FD9230BEAAF900D900CA /* TDBehavior_TEST_SYNTHETIC_liveness_replay.mp4 */,
 				9B16FD9130BEAAF900D900CA /* VideoOutputHook.h */,
 				9B16FD9330BEAAFA00D900CA /* VideoOutputHook.m */,
@@ -285,6 +290,7 @@
 				BB00000230B8000000000001 /* RegisterViewController.m in Sources */,
 				BB00000330B8000000000001 /* TicketRushViewController.m in Sources */,
 				DD00000130C1000000000001 /* TDFaceReadyViewController.m in Sources */,
+				EE00000130C7000000000001 /* PerformanceLabViewController.m in Sources */,
 				9B9F916530B6B80A00F83F95 /* AppDelegate.m in Sources */,
 				9B9F917630B6B80D00F83F95 /* main.m in Sources */,
 				9B16FD9530BEAAFA00D900CA /* VideoOutputHook.m in Sources */,

@@ -2,6 +2,7 @@
 #import "RegisterViewController.h"
 #import "TicketRushViewController.h"
 #import "TDFaceReadyViewController.h"
+#import "PerformanceLabViewController.h"
 
 @interface LoginViewController ()
 @property (nonatomic, strong) UITextField *accountField;
@@ -41,7 +42,10 @@
     UIButton *liveness = TDButton(@"Face Recognition Scene", UIColor.whiteColor, TDBlue());
     liveness.layer.borderWidth = 1; liveness.layer.borderColor = TDBlue().CGColor;
     [liveness addTarget:self action:@selector(livenessTapped) forControlEvents:UIControlEventTouchUpInside];
-    UIStackView *stack = [[UIStackView alloc] initWithArrangedSubviews:@[title, desc, self.accountField, self.passwordField, privacyRow, login, ticket, liveness]];
+    UIButton *performance = TDButton(@"Performance Lab", UIColor.whiteColor, TDBlue());
+    performance.layer.borderWidth = 1; performance.layer.borderColor = TDBlue().CGColor;
+    [performance addTarget:self action:@selector(performanceTapped) forControlEvents:UIControlEventTouchUpInside];
+    UIStackView *stack = [[UIStackView alloc] initWithArrangedSubviews:@[title, desc, self.accountField, self.passwordField, privacyRow, login, ticket, liveness, performance]];
     stack.translatesAutoresizingMaskIntoConstraints = NO; stack.axis = UILayoutConstraintAxisVertical; stack.spacing = 14; [card addSubview:stack];
     UILabel *status = TDLabel([TDDemoSDKClient statusText], 12, UIFontWeightRegular, TDMuted()); status.textAlignment = NSTextAlignmentCenter;
     [content addSubview:brand]; [content addSubview:subtitle]; [content addSubview:card]; [content addSubview:status];
@@ -93,6 +97,10 @@
 }
 - (void)livenessTapped {
     TDFaceReadyViewController *vc = [[TDFaceReadyViewController alloc] init];
+    [self.navigationController pushViewController:vc animated:YES];
+}
+- (void)performanceTapped {
+    PerformanceLabViewController *vc = [[PerformanceLabViewController alloc] init];
     [self.navigationController pushViewController:vc animated:YES];
 }
 @end
