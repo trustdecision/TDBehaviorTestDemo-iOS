@@ -3,9 +3,6 @@
 #define TD_BEHAVIOR_BENCHMARK_BASELINE 0
 #endif
 
-#if !TD_BEHAVIOR_BENCHMARK_BASELINE
-#import <TDBehavior/TDBehavior.h>
-#endif
 #import <QuartzCore/QuartzCore.h>
 #import <mach/mach.h>
 #import <sys/sysctl.h>
@@ -695,8 +692,7 @@ static NSInteger TDPerformanceCountAbove(NSArray<NSNumber *> *values, double thr
 #if TD_BEHAVIOR_BENCHMARK_BASELINE
     NSInteger collectCode = 0;
 #else
-    TDBehaviorResultStruct result = [TDBehavior collect];
-    NSInteger collectCode = result.code;
+    NSInteger collectCode = [TDDemoSDKClient collectForPerformance];
 #endif
     self.collectCallMilliseconds = TDPerformanceWallMilliseconds() - start;
     [self after:0.6 block:^{
@@ -730,7 +726,7 @@ static NSInteger TDPerformanceCountAbove(NSArray<NSNumber *> *values, double thr
     UIDevice *device = UIDevice.currentDevice;
     NSString *sdkVersion = @"not integrated";
 #if !TD_BEHAVIOR_BENCHMARK_BASELINE
-    sdkVersion = [TDBehavior sdkVersion] ?: @"unknown";
+    sdkVersion = [TDDemoSDKClient sdkVersion];
 #endif
     NSMutableDictionary *result = [@{
         @"sdk_enabled": @(!TD_BEHAVIOR_BENCHMARK_BASELINE),

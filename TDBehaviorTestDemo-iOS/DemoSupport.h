@@ -15,6 +15,8 @@ void TDShowMessage(UIViewController *controller, NSString *message);
 
 @interface TDDemoSDKClient : NSObject
 + (void)initializeAndStart;
++ (NSInteger)collectForPerformance;
++ (NSString *)sdkVersion;
 + (NSString *)statusText;
 + (void)collectAndQuery:(void (^)(NSString *result, NSError *error))completion;
 @end

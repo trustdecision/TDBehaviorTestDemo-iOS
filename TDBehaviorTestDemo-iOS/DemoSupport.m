@@ -149,6 +149,18 @@ void TDShowMessage(UIViewController *controller, NSString *message) {
     });
 }
 
++ (NSInteger)collectForPerformance {
+    TDMobRiskManager_t *manager = [TDMobRiskManager sharedManager];
+    TDBehaviorResultStruct result = manager->collect();
+    return result.code;
+}
+
++ (NSString *)sdkVersion {
+    TDMobRiskManager_t *manager = [TDMobRiskManager sharedManager];
+    NSString* sdkVersion = manager->getSDKVersion();
+    return sdkVersion;
+}
+
 + (NSString *)statusText {
     TDMobRiskManager_t *manager = [TDMobRiskManager sharedManager];
     return [NSString stringWithFormat:@"Behavior SDK 1.6.0 · Device Risk %@",
